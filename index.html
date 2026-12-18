@@ -2,35 +2,193 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050507">
-<title>HUST – Discipline & Focus</title>
-<meta name="description" content="HUST, l'app de discipline et de focus faite par Hugo (@husteur) et Noé. La bêta Android passe par le Discord.">
-<meta property="og:title" content="HUST – Discipline & Focus">
-<meta property="og:description" content="Ta journée a une couleur. Rejoins la bêta.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HUST – Discipline &amp; Focus</title>
+<meta name="description" content="HUST, l'app de discipline et de focus. La bêta Android passe par le Discord.">
+<meta name="theme-color" content="#110A0A">
+<meta property="og:title" content="HUST – Discipline &amp; Focus">
+<meta property="og:description" content="L’app de discipline et de focus. La bêta Android passe par le Discord.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://husteur.com/">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="d1/d1.css">
-<script src="d1/d1.js" defer></script>
+<link rel="preload" href="d3/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="d3/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="d3/fonts/plexmono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="d3/fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="d3/d3.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){var c=document.documentElement.classList;if(!c.contains('vol')&&!c.contains('calme'))c.remove('js')},4000)</script>
+<script defer src="d3/d3.js"></script>
 </head>
 <body>
-<div id="root"></div>
-<noscript>
-  <main style="max-width:520px;margin:0 auto;padding:40px 22px;font-family:system-ui,sans-serif;color:#f4f4f5;background:#050507;line-height:1.5">
-    <h1>HUST – Discipline &amp; Focus</h1>
-    <p>Le mode focus, illimité. Tes objectifs. Le classement, les amis, les clans. Le flux. Ton programme de sport. HUST_Ø1, une page par jour.</p>
-    <h2>On est deux</h2>
-    <p>Hugo (<a style="color:inherit" href="https://www.instagram.com/husteur">@husteur</a>) parle de développement perso sur Instagram, TikTok et YouTube. Il a écrit HUST_Ø1.</p>
-    <p>Noé (<a style="color:inherit" href="https://www.instagram.com/noe_legacy_dev">@noe_legacy_dev</a>) fait l'app avec Hugo, à parts égales.</p>
-    <h2>Rejoins la bêta</h2>
-    <p>La bêta Android passe par le <a style="color:inherit" href="https://discord.gg/QzRwSCwVRW">Discord</a> : tu donnes ton Gmail, on t'ajoute au test. Sur iPhone, Apple est en train de valider l'app. Google Play et App Store : bientôt.</p>
-    <h2>Mentions légales</h2>
-    <p>HUST est édité par Hugo Periago, entreprise individuelle · SIRET 929 568 269 00039 · 60 rue François Ier, 75008 Paris · <a style="color:inherit" href="mailto:contact@husteur.com">contact@husteur.com</a></p>
-    <p>Site hébergé par GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
-    <p><a style="color:inherit" href="confidentialite.html">Confidentialité</a></p>
-  </main>
-</noscript>
+<div class="sonde" aria-hidden="true"></div><div class="sonde l" aria-hidden="true"></div>
+<header class="nav">
+  <a class="mot" href="#top">HUST</a>
+  <a class="btn" href="#beta">Bêta</a>
+</header>
+
+<main id="vol">
+<div class="scene">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="ombre" aria-hidden="true"></div>
+
+  <section class="hero" id="top" aria-label="HUST">
+    <h1>HUST</h1>
+    <p class="sous mono">Discipline &amp; Focus</p>
+    <a class="btn" href="#beta">Rejoindre la bêta</a>
+    <p class="defile mono">Défile <svg viewBox="0 0 12 22" aria-hidden="true"><path d="M6 1v19M1 15l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
+  </section>
+
+  <div class="monde">
+    <article class="z carnet on" id="z1" style="--t:-3.5deg" aria-labelledby="t1">
+      <p class="lab">01 · Focus</p>
+      <div class="jauge">
+        <p class="mono">Temps d'écran</p>
+        <p class="cpt"><span data-ecran>2&nbsp;h&nbsp;00</span></p>
+        <div class="barre-j" style="--v:.4"><i class="rempli"></i><i class="limite"><span class="mono">Limite 2&nbsp;h</span></i></div>
+        <p class="ligne-f"><span class="mono">Focus</span><b data-focus>3&nbsp;h&nbsp;00</b></p>
+        <p class="etat ok"><i class="pt"></i>validé</p>
+      </div>
+      <h2 id="t1">1&nbsp;h de focus = <span class="hl">−1&nbsp;h d'écran</span></h2>
+      <p>L'app passe en noir et blanc.</p>
+      <p class="marker ecrit attend on note">Ça compte même hors de l'app.</p>
+      <figure class="stk" style="--r:5deg;right:-26px;top:-34px;width:138px"><img src="d3/stk/telephone.webp" alt="" width="382" height="520"></figure>
+    </article>
+
+    <article class="z nuit on" id="z2" style="--t:3deg" aria-labelledby="t2">
+      <p class="lab">02 · Objectifs</p>
+      <h2 id="t2">Jusqu'à 5 objectifs</h2>
+      <ol class="cases">
+        <li class="br" style="--i:0"><span class="ecrit marker">Perdre 5&nbsp;kg</span><span class="num mono">1</span></li>
+        <li class="br" style="--i:1"><span class="ecrit marker" style="--d0:1.6s">Debout à 7&nbsp;h</span><span class="num mono">2</span></li>
+        <li class="br vide" style="--i:2"><span class="num mono">3</span></li>
+        <li class="br vide" style="--i:3"><span class="num mono">4</span></li>
+        <li class="br vide" style="--i:4"><span class="num mono">5</span></li>
+      </ol>
+      <figure class="stk" style="--r:-6deg;right:-20px;top:236px;width:124px"><img src="d3/stk/reveil.webp" alt="" width="601" height="850"></figure>
+    </article>
+
+    <article class="z papier on" id="z3" style="--t:-4deg" aria-label="Statuts">
+      <p class="lab">03 · Statuts</p>
+      <div class="pas-l"><p class="mono">Pas</p><p class="mono">Objectif 10&nbsp;000</p></div>
+      <p class="cpt" data-pas>30&nbsp;000</p>
+      <ul class="statuts">
+        <li class="ok" data-seuil="10000"><i class="pt encre"></i>Validé<em>10&nbsp;000</em></li>
+        <li class="ok" data-seuil="11000"><i class="pt jaune"></i>En feu<em>11&nbsp;000</em></li>
+        <li class="ok" data-seuil="20000"><i class="pt rouge"></i>Harden<em>20&nbsp;000</em></li>
+        <li class="ok" data-seuil="30000"><i class="pt anneau"></i>Angélique<em>30&nbsp;000</em></li>
+      </ul>
+      <p class="marker ecrit attend on note">un trou de ver</p>
+      <figure class="stk" style="--r:-5deg;left:10px;bottom:-36px;width:124px"><img src="d3/stk/robot.webp" alt="" width="640" height="789"></figure>
+    </article>
+
+    <article class="z nuit on" id="z4" style="--t:3.5deg" aria-labelledby="t4">
+      <p class="lab">04 · Sport</p>
+      <h2 id="t4">Ton programme de sport</h2>
+      <p class="progs"><span>Push / Pull / Legs</span><span>Haut / Bas</span><span>Full body</span><span>Arnold split</span><span>5 × 5</span><span>Poids du corps</span><span class="moi">Mon programme</span></p>
+      <div class="fiche">
+        <p class="mono"><span>Legs</span><span>6 exercices</span></p>
+        <ul>
+          <li><span>Squat barre</span><b>4 × 6-10</b></li>
+          <li><span>Presse à cuisses 45°</span><b>3 × 10-12</b></li>
+          <li><span>Soulevé de terre roumain</span><b>3 × 8-10</b></li>
+          <li><span>Leg extension</span><b>3 × 12-15</b></li>
+          <li><span>Leg curl assis</span><b>3 × 10-12</b></li>
+          <li><span>Mollets debout machine</span><b>4 × 12-15</b></li>
+        </ul>
+        <svg class="coche" viewBox="0 0 40 30" aria-hidden="true"><path class="trace" style="--len:60;--del:1.2s;--dur:.5s" d="M4 16 L15 26 L37 4"/></svg>
+      </div>
+      <figure class="stk" style="--r:-4deg;left:168px;bottom:-30px;width:172px"><img src="d3/stk/halteres.webp" alt="" width="640" height="393"></figure>
+    </article>
+
+    <article class="z carnet on" id="z5" style="--t:-3deg" aria-labelledby="t5">
+      <p class="lab">05 · HUST_Ø1</p>
+      <span class="logo-h01" aria-hidden="true"><svg viewBox="0 0 215 124" xmlns="http://www.w3.org/2000/svg"><polygon points="6.4,10.0 21.5,6.6 37.2,8.2 50.1,9.2 65.7,8.2 79.7,8.7 94.3,6.8 107.1,9.0 122.3,5.9 136.5,7.8 151.5,9.5 163.2,8.1 179.9,8.9 193.2,8.4 208.3,10.0 206.6,22.6 208.1,38.1 205.9,53.3 206.8,68.7 208.4,85.4 207.7,102.4 205.6,114.9 193.0,116.0 178.3,114.5 165.7,113.9 149.7,115.3 136.5,118.0 121.8,114.4 107.2,115.0 92.9,115.6 78.5,116.2 65.2,114.7 51.9,115.8 37.6,116.6 22.6,116.1 8.0,116.9 9.4,100.1 8.7,83.9 8.3,69.0 7.5,53.8 8.9,40.7 6.8,25.0" fill="#EFE9DF"></polygon><text y="100" font-family="Anton, Impact, sans-serif" font-size="100" fill="#161212"><tspan x="32.0">H</tspan><tspan x="92.0">O</tspan><tspan x="152.0">1</tspan></text><g transform="translate(116.3 64.0) rotate(-58)"><polygon points="-60.0,-12.2 -45.0,-11.3 -30.0,-12.0 -15.0,-12.2 0.0,-9.6 15.0,-11.8 30.0,-10.6 45.0,-12.0 60.0,-11.1 60.0,11.3 45.0,10.0 30.0,12.2 15.0,12.1 0.0,12.1 -15.0,12.1 -30.0,12.1 -45.0,11.7 -60.0,10.4" fill="#B3121B"></polygon></g></svg></span>
+      <h2 id="t5">HUST<span class="us">_</span>Ø1, une page par jour</h2>
+      <svg class="arbre" viewBox="0 0 294 96" aria-hidden="true"><path class="trace" style="--len:60;--del:.5s;--dur:.45s" d="M147 2V42"/><path class="trace" style="--len:150;--del:.9s;--dur:.9s" d="M147 42C147 66 46 56 46 94M147 42V94M147 42C147 66 248 56 248 94"/></svg>
+      <ul class="onglets">
+        <li class="br" style="--i:8"><span>Esprit</span></li>
+        <li class="br" style="--i:9"><span>Corps</span></li>
+        <li class="br" style="--i:10"><span>Et si</span></li>
+      </ul>
+      <p class="marker ecrit note" style="--d0:2.4s">Écrit par Hugo.</p>
+      <figure class="stk" style="--r:6deg;right:-20px;top:-30px;width:120px"><img src="d3/stk/livres.webp" alt="" width="640" height="795"></figure>
+    </article>
+
+    <article class="z nuit on" id="z6" style="--t:4deg" aria-labelledby="t6">
+      <p class="lab">06 · Amis · Clans</p>
+      <h2 id="t6">Le classement, les amis, les clans</h2>
+      <ol class="classement">
+        <li style="--rang:0" data-de="0"><b>1</b><span class="n">Noa</span><em>HUST</em><span class="s">15&nbsp;800</span></li>
+        <li style="--rang:2" data-de="1"><b>3</b><span class="n">Léa</span><em>ZEN</em><span class="s">9&nbsp;400</span></li>
+        <li style="--rang:3" data-de="2"><b>4</b><span class="n">Sam</span><em>HUST</em><span class="s">4&nbsp;100</span></li>
+        <li style="--rang:4" data-de="3"><b>5</b><span class="n">Inès</span><span class="s">2&nbsp;300</span></li>
+        <li class="toi" style="--rang:1" data-de="4"><b>2</b><span class="n">Toi</span><span class="s"><span class="barre on">1&nbsp;700</span><span class="ecrit attend on">9&nbsp;900</span></span></li>
+      </ol>
+      <figure class="stk" style="--r:-6deg;right:-20px;bottom:-34px;width:118px"><img src="d3/stk/rois.webp" alt="" width="375" height="500"></figure>
+    </article>
+
+    <article class="z kraft on" id="z7" style="--t:-3.5deg" aria-labelledby="t7">
+      <p class="lab">07 · Le flux</p>
+      <h2 id="t7">Le flux&nbsp;: lire et poster</h2>
+      <div class="post br aime" style="--i:0">
+        <p class="qui mono"><span>Sam</span><span>il y a 2&nbsp;h</span></p>
+        <p class="act">Sport · 52&nbsp;min</p>
+        <p class="leg">«&#8239;Jambes. Je ne sens plus rien.&#8239;»</p>
+        <p class="jm mono"><svg class="coeur" viewBox="0 0 24 22" aria-hidden="true"><path class="plein" d="M12 20C5 14.5 2 11 2 7.2 2 4.3 4.3 2 7 2c2 0 3.8 1.2 5 3 1.2-1.8 3-3 5-3 2.7 0 5 2.3 5 5.2 0 3.8-3 7.3-10 12.8z"/><path class="trace attend on" style="--len:70;--del:0s;--dur:.7s" d="M12 20C5 14.5 2 11 2 7.2 2 4.3 4.3 2 7 2c2 0 3.8 1.2 5 3 1.2-1.8 3-3 5-3 2.7 0 5 2.3 5 5.2 0 3.8-3 7.3-10 12.8z"/></svg><span><span data-jm>13</span> j'aime · 1 com</span></p>
+      </div>
+      <div class="post br" style="--i:1">
+        <p class="qui mono"><span>Léa</span><span>il y a 24&nbsp;min</span></p>
+        <p class="act">Semi-marathon · 21/21&nbsp;km</p>
+        <p class="leg">«&#8239;Six mois de préparation. Fait.&#8239;»</p>
+        <p class="jm mono"><span>41 j'aime</span></p>
+      </div>
+      <div class="compose br" style="--i:2"><span class="ecrit marker" style="--d0:2.5s">10&nbsp;km ce matin.</span><span class="go mono">Poster</span></div>
+    </article>
+
+    <article class="z papier on" id="z8" style="--t:3deg" aria-labelledby="t8">
+      <p class="lab">08 · Qui on est</p>
+      <div class="fp">
+        <h2 id="t8">husteur</h2>
+        <p class="mono">Hugo</p>
+        <p>Il parle de développement perso sur Instagram, TikTok et YouTube. Il a écrit HUST_Ø1.</p>
+        <p class="liens"><a href="https://www.instagram.com/husteur">Instagram</a><a href="https://www.tiktok.com/@husteur">TikTok</a><a href="https://youtube.com/@husteur">YouTube</a></p>
+      </div>
+      <div class="fp">
+        <h3>Noé</h3>
+        <p class="mono">@noe_legacy_dev</p>
+        <p>Il fait l'app avec Hugo, à parts égales.</p>
+        <p class="liens"><a href="https://www.instagram.com/noe_legacy_dev">Instagram</a></p>
+      </div>
+      <p class="contact mono"><a href="mailto:contact@husteur.com">contact@husteur.com</a></p>
+      <figure class="stk" style="--r:5deg;right:-22px;top:-40px;width:112px"><img src="d3/stk/cafe.webp" alt="" width="559" height="828"></figure>
+    </article>
+  </div>
+
+  <div class="fin-pos">
+    <section class="fin" id="beta" aria-labelledby="tb">
+      <div class="tete"><img src="icone-192.png" alt="" width="62" height="62"><div><b id="tb">HUST</b><span class="mono">Discipline &amp; Focus</span></div></div>
+      <p>La bêta Android passe par le Discord&nbsp;: tu donnes ton Gmail, on t'ajoute au test. Sur iPhone, Apple est en train de valider l'app.</p>
+      <a class="btn" href="https://discord.gg/QzRwSCwVRW">Rejoindre le Discord</a>
+      <p class="bientot mono">Google Play et App Store&nbsp;: bientôt.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <p>HUST est édité par Hugo Periago, entreprise individuelle · SIRET 929&nbsp;568&nbsp;269&nbsp;00039 · 60 rue François&nbsp;Ier, 75008 Paris · <a href="mailto:contact@husteur.com">contact@husteur.com</a></p>
+  <p>Site hébergé par GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p>
+  <p><a href="confidentialite.html">Confidentialité</a> · <a href="https://discord.gg/QzRwSCwVRW">Discord</a></p>
+  <ul class="credits">
+    <li><a href="https://www.flickr.com/photos/23328561@N07/21135682726">«&#8239;Smartphone&#8239;»</a>, Insights Unspoken, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, image modifiée&nbsp;: détourage, trame</li>
+    <li><a href="https://www.flickr.com/photos/12173213@N00/4469802598">«&#8239;Yuno's alarm clock&#8239;? No, it's mine.&#8239;»</a>, matsuyuki, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, image modifiée&nbsp;: détourage, trame</li>
+    <li><a href="https://www.flickr.com/photos/91994044@N00/25338629731">«&#8239;Stressed toy robot&#8239;»</a>, quinet, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, image modifiée&nbsp;: détourage, trame</li>
+    <li><a href="https://www.flickr.com/photos/21051491@N02/3210745877">«&#8239;Dumbbells&#8239;»</a>, qubodup, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, image modifiée&nbsp;: détourage, trame</li>
+    <li><a href="https://www.flickr.com/photos/12508217@N08/8395557674">«&#8239;Stack of Books&#8239;»</a>, Sam Howzit, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, image modifiée&nbsp;: détourage, trame</li>
+    <li><a href="https://www.flickr.com/photos/67871380@N00/2366892707">«&#8239;Chess&#8239;»</a>, frankblacknoir, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, image modifiée&nbsp;: détourage, trame</li>
+    <li><a href="https://www.flickr.com/photos/23328561@N07/12412343494">«&#8239;Coffee Cup&#8239;»</a>, Insights Unspoken, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, image modifiée&nbsp;: détourage, trame</li>
+  </ul>
+</footer>
 </body>
 </html>
